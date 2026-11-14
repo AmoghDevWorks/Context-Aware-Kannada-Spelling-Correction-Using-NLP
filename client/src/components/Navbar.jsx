@@ -1,73 +1,58 @@
 import React from "react";
-import { SparklesIcon, BarChartIcon, FlaskIcon, BookOpenIcon } from "./icons";
 
 export default function Navbar({ activeTab, setActiveTab, isServerOnline }) {
-  const navItems = [
-    { id: "corrector", label: "ಕಾಗುಣಿತ ಪರಿಶೀಲಕ (Spell Corrector)", icon: SparklesIcon },
-    { id: "benchmark", label: "ಮಾದರಿ ಹೋಲಿಕೆ (Benchmark & Eval)", icon: BarChartIcon },
-    { id: "synthesizer", label: "ದೋಷ ಪ್ರಯೋಗಾಲಯ (Error Lab)", icon: FlaskIcon },
-    { id: "architecture", label: "ವಿಧಾನ ವಿವರ (NLP Architecture)", icon: BookOpenIcon },
-  ];
-
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo and Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-red-600 flex items-center justify-center shadow-md shadow-rose-500/20 text-white font-bold text-xl">
-              ಕ
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-                  ಕನ್ನಡ ವರ್ಣವಿನ್ಯಾಸ ತಿದ್ದುಪಡಿ
-                </h1>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                  NLP Research
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                Context-Aware Kannada Spelling Correction System
-              </p>
-            </div>
+    <header className="border-b border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 sticky top-0 z-30 transition-colors">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        {/* Brand */}
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-bold flex items-center justify-center text-sm font-kannada">
+            ಕ
           </div>
-
-          {/* Server status badge */}
-          <div className="flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                isServerOnline
-                  ? "bg-emerald-500 animate-pulse"
-                  : "bg-rose-500"
-              }`}
-            />
-            <span className="text-slate-600 dark:text-slate-300">
-              {isServerOnline ? "API Online (8000)" : "Connecting..."}
+          <div className="flex items-baseline gap-2">
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm sm:text-base tracking-tight">
+              Kannada Spell Checker
+            </span>
+            <span className="text-[11px] text-zinc-400 hidden sm:inline">
+              Context-Aware NLP System
             </span>
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex space-x-1 sm:space-x-2 border-t border-slate-100 dark:border-slate-800/80 py-2 overflow-x-auto">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? "bg-amber-500 text-white shadow-xs font-semibold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-400"}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        {/* Tab switch & Status */}
+        <div className="flex items-center gap-3">
+          <nav className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-0.5 rounded-lg text-xs font-medium">
+            <button
+              onClick={() => setActiveTab("corrector")}
+              className={`px-3 py-1 rounded-md transition cursor-pointer ${
+                activeTab === "corrector"
+                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-xs font-semibold"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              Spell Corrector
+            </button>
+            <button
+              onClick={() => setActiveTab("benchmark")}
+              className={`px-3 py-1 rounded-md transition cursor-pointer ${
+                activeTab === "benchmark"
+                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-xs font-semibold"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
+              }`}
+            >
+              Model Benchmark
+            </button>
+          </nav>
+
+          {/* Simple status dot */}
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 pl-1">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isServerOnline ? "bg-emerald-500" : "bg-rose-500"
+              }`}
+            />
+            <span className="hidden md:inline">{isServerOnline ? "API Online" : "Connecting..."}</span>
+          </div>
         </div>
       </div>
     </header>
