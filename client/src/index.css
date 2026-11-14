@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@layer utilities {
+  .font-kannada {
+    font-family: "Noto Sans Kannada", "Tunga", "Kedage", "Mallige", "Arial Unicode MS", sans-serif;
+  }
+}

@@ -1,91 +1,72 @@
-# Backend Server
+# Backend Server - Kannada NLP Spelling Correction
 
-This directory contains the backend API server built using **FastAPI** and **Uvicorn**.
-
-## Tech Stack
-- Python
-- FastAPI
-- Uvicorn
+FastAPI backend API server powering the Context-Aware Kannada Spelling Correction NLP research system.
 
 ## Project Structure
 
 ```text
 server/
-├── venv/
-├── main.py
-└── requirements.txt
+├── main.py                     # FastAPI app with CORS & lifespan initialization
+├── requirements.txt            # Python dependencies
+├── controllers/
+│   ├── spell_controller.py     # Text checking & candidate inspection
+│   ├── eval_controller.py      # Benchmark evaluation runner
+│   └── dataset_controller.py   # Corpus statistics & error synthesis
+├── routes/
+│   ├── spell_routes.py         # /api/spell endpoints
+│   ├── eval_routes.py          # /api/eval endpoints
+│   └── dataset_routes.py       # /api/dataset endpoints
+├── services/
+│   ├── spell_service.py        # Central NLP service coordinator
+│   ├── data_builder.py         # Leak-free dataset & vocabulary builder
+│   └── nlp/
+│       ├── normalizer.py       # Unicode NFC & zero-width character handling
+│       ├── akshara.py          # Kannada syllable & confusion matrix
+│       ├── tokenizer.py        # Tokenizer with character span tracking
+│       ├── distance.py         # Levenshtein, Damerau, & Weighted Phonetic distance
+│       ├── lexicon.py          # BK-Tree metric tree for sub-ms candidate search
+│       ├── language_model.py   # Interpolated Trigram & Bigram Kannada LM
+│       ├── rankers.py          # Model 1, Model 2, Model 3, Model 4 rankers
+│       ├── error_synthesizer.py# Linguistic error injection
+│       └── evaluator.py        # CER, WER, Accuracy, Precision, FCR
+├── data/
+│   ├── kannada_corpus.txt      # Clean Kannada sentence corpus
+│   ├── kannada_vocab.json      # Vocabulary frequency index
+│   ├── test_synthetic.json     # Held-out synthetic test set
+│   ├── test_real_world.json    # Hand-curated authentic Kannada errors
+│   └── test_clean.json         # Clean control sentences
+└── tests/
+    └── test_nlp_pipeline.py    # Unit & integration tests
 ```
 
-## Setup and Installation
+## Running the Server
 
-### 1. Navigate to the backend directory
-
-```bash
-cd server
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-### 3. Activate the virtual environment
-
-**Windows PowerShell:**
-
+### 1. Activate Virtual Environment
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows CMD:**
-
-```cmd
-venv\Scripts\activate
-```
-
-### 4. Install dependencies
-
+### 2. Run Test Suite
 ```bash
-python -m pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
 
-## Run the Development Server
-
-Start the FastAPI server using Uvicorn:
-
+### 3. Start Development Server
 ```bash
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The backend server will be available at:
+- API Base URL: `http://localhost:8000`
+- Interactive OpenAPI Swagger Docs: `http://localhost:8000/docs`
 
-- **API Base URL:** http://localhost:8000
-- **Swagger API Documentation:** http://localhost:8000/docs
-- **ReDoc Documentation:** http://localhost:8000/redoc
-
-## API Endpoints
+## Key API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Check server status |
-| GET | `/api/test` | Test API connectivity |
-
-## Notes
-
-- Ensure the virtual environment is activated before installing dependencies or running the server.
-- The `--reload` flag automatically restarts the server whenever code changes are detected.
-- Do not commit the `venv/` directory to Git.
-- Add `venv/` and `__pycache__/` to `.gitignore`.
-
-## Install Dependencies on a New System
-
-```bash
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-## Stop the Server
-
-Press `CTRL + C` in the terminal to stop the server.
+| `POST` | `/api/spell/check` | Check and correct text using selected model |
+| `POST` | `/api/spell/compare` | Run all 4 models simultaneously on a sentence |
+| `POST` | `/api/spell/candidates` | Inspect candidates and distances for a single word |
+| `GET` | `/api/eval/benchmark` | Run quantitative benchmark on test datasets |
+| `GET` | `/api/eval/datasets` | Retrieve test dataset records |
+| `GET` | `/api/dataset/stats` | View vocabulary, tokens, and n-gram LM statistics |
+| `POST` | `/api/dataset/synthesize` | Inject realistic spelling error into clean sentence |

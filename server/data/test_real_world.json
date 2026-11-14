@@ -1,0 +1,134 @@
+[
+  {
+    "id": "real-01",
+    "corrupted_sentence": "ಅವನು ಸಾಲೆಗೆ ಹೋಗುತ್ತಾನೆ.",
+    "original_sentence": "ಅವನು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾನೆ.",
+    "corrupted_word": "ಸಾಲೆಗೆ",
+    "original_word": "ಶಾಲೆಗೆ",
+    "target_token_index": 1,
+    "error_type": "sibilant_confusion",
+    "category": "non-word",
+    "description": "Common dental 'ಸ' substituted for palatal 'ಶ' in 'ಶಾಲೆಗೆ'"
+  },
+  {
+    "id": "real-02",
+    "corrupted_sentence": "ಬಾರತ ನಮ್ಮ ಪವಿತ್ರ ದೇಶ.",
+    "original_sentence": "ಭಾರತ ನಮ್ಮ ಪವಿತ್ರ ದೇಶ.",
+    "corrupted_word": "ಬಾರತ",
+    "original_word": "ಭಾರತ",
+    "target_token_index": 0,
+    "error_type": "mahaprana_confusion",
+    "category": "non-word",
+    "description": "Alpaprana 'ಬ' written instead of aspirated Mahaprana 'ಭ' in 'ಭಾರತ'"
+  },
+  {
+    "id": "real-03",
+    "corrupted_sentence": "ವಿದ್ಯಾರ್ಥಿಗಳು ಶ್ರದ್ಧೆಯಿಂದ ಪುಸ್ತಕ್ ಓದುತ್ತಾರೆ.",
+    "original_sentence": "ವಿದ್ಯಾರ್ಥಿಗಳು ಶ್ರದ್ಧೆಯಿಂದ ಪುಸ್ತಕ ಓದುತ್ತಾರೆ.",
+    "corrupted_word": "ಪುಸ್ತಕ್",
+    "original_word": "ಪುಸ್ತಕ",
+    "target_token_index": 2,
+    "error_type": "vowel_omission",
+    "category": "non-word",
+    "description": "Premature halanta ending 'ಪುಸ್ತಕ್' instead of canonical Kannada 'ಪುಸ್ತಕ'"
+  },
+  {
+    "id": "real-04",
+    "corrupted_sentence": "ಕಾವೇರಿ ಕರ್ನಾಟಕದ ಜಿವನದಿ ಎಂದು ಪ್ರಸಿದ್ಧವಾಗಿದೆ.",
+    "original_sentence": "ಕಾವೇರಿ ಕರ್ನಾಟಕದ ಜೀವನದಿ ಎಂದು ಪ್ರಸಿದ್ಧವಾಗಿದೆ.",
+    "corrupted_word": "ಜಿವನದಿ",
+    "original_word": "ಜೀವನದಿ",
+    "target_token_index": 2,
+    "error_type": "vowel_length_confusion",
+    "category": "non-word",
+    "description": "Short vowel 'ಿ' (hrasva) used instead of dirgha 'ೀ' in 'ಜೀವನದಿ'"
+  },
+  {
+    "id": "real-05",
+    "corrupted_sentence": "ಬೆಂಗಳೂರು ಕರ್ನಾಟಕದ ರಾಜದಾನಿ ನಗರವಾಗಿದೆ.",
+    "original_sentence": "ಬೆಂಗಳೂರು ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ನಗರವಾಗಿದೆ.",
+    "corrupted_word": "ರಾಜದಾನಿ",
+    "original_word": "ರಾಜಧಾನಿ",
+    "target_token_index": 2,
+    "error_type": "mahaprana_confusion",
+    "category": "non-word",
+    "description": "Alpaprana 'ದ' used instead of Mahaprana 'ಧ' in 'ರಾಜಧಾನಿ'"
+  },
+  {
+    "id": "real-06",
+    "corrupted_sentence": "ಕಷ್ಟಪಟ್ಟು ದುಡಿದರೆ ಸುಕ ಸಿಗುತ್ತದೆ.",
+    "original_sentence": "ಕಷ್ಟಪಟ್ಟು ದುಡಿದರೆ ಸುಖ ಸಿಗುತ್ತದೆ.",
+    "corrupted_word": "ಸುಕ",
+    "original_word": "ಸುಖ",
+    "target_token_index": 2,
+    "error_type": "mahaprana_confusion",
+    "category": "non-word",
+    "description": "Alpaprana 'ಕ' written instead of Mahaprana 'ಖ' in 'ಸುಖ'"
+  },
+  {
+    "id": "real-07",
+    "corrupted_sentence": "ನಾವು ಪರಿಸರದಲ್ಲಿ ಸುದ್ಧ ಗಾಳಿ ಬಯಸುತ್ತೇವೆ.",
+    "original_sentence": "ನಾವು ಪರಿಸರದಲ್ಲಿ ಶುದ್ಧ ಗಾಳಿ ಬಯಸುತ್ತೇವೆ.",
+    "corrupted_word": "ಸುದ್ಧ",
+    "original_word": "ಶುದ್ಧ",
+    "target_token_index": 2,
+    "error_type": "sibilant_confusion",
+    "category": "non-word",
+    "description": "Dental sibilant 'ಸ' written instead of talavya 'ಶ' in 'ಶುದ್ಧ'"
+  },
+  {
+    "id": "real-08",
+    "corrupted_sentence": "ಆರೋಗ್ಯವೆ ಮನುಷ್ಯನ ನಿಜವಾದ ಸಂಪತ್ತು.",
+    "original_sentence": "ಆರೋಗ್ಯವೇ ಮನುಷ್ಯನ ನಿಜವಾದ ಸಂಪತ್ತು.",
+    "corrupted_word": "ಆರೋಗ್ಯವೆ",
+    "original_word": "ಆರೋಗ್ಯವೇ",
+    "target_token_index": 0,
+    "error_type": "vowel_length_confusion",
+    "category": "non-word",
+    "description": "Short 'ೆ' instead of emphatic long 'ೇ' in 'ಆರೋಗ್ಯವೇ'"
+  },
+  {
+    "id": "real-09",
+    "corrupted_sentence": "ನಾಳೆ ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ ಕ್ರೀಡಾ ದಿನಾಚರಣೆ ನಡಿಯಲಿದೆ.",
+    "original_sentence": "ನಾಳೆ ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ ಕ್ರೀಡಾ ದಿನಾಚರಣೆ ನಡೆಯಲಿದೆ.",
+    "corrupted_word": "ನಡಿಯಲಿದೆ",
+    "original_word": "ನಡೆಯಲಿದೆ",
+    "target_token_index": 4,
+    "error_type": "vowel_confusion",
+    "category": "non-word",
+    "description": "Colloquial 'ಿ' substituted for standard literary 'ೆ' in 'ನಡೆಯಲಿದೆ'"
+  },
+  {
+    "id": "real-10",
+    "corrupted_sentence": "ಮಕ್ಕಳು ಆಟವಾಡುತ್ತಾ ಕುಷಿಯಿಂದ ನಗುತ್ತಿದ್ದಾರೆ.",
+    "original_sentence": "ಮಕ್ಕಳು ಆಟವಾಡುತ್ತಾ ಖುಷಿಯಿಂದ ನಗುತ್ತಿದ್ದಾರೆ.",
+    "corrupted_word": "ಕುಷಿಯಿಂದ",
+    "original_word": "ಖುಷಿಯಿಂದ",
+    "target_token_index": 2,
+    "error_type": "mahaprana_confusion",
+    "category": "non-word",
+    "description": "Alpaprana 'ಕ' used instead of Mahaprana 'ಖ' in 'ಖುಷಿಯಿಂದ'"
+  },
+  {
+    "id": "real-11",
+    "corrupted_sentence": "ಅವನು ಶಾಲೆಗೆ ಹೊಗುತ್ತಾನೆ.",
+    "original_sentence": "ಅವನು ಶಾಲೆಗೆ ಹೋಗುತ್ತಾನೆ.",
+    "corrupted_word": "ಹೊಗುತ್ತಾನೆ",
+    "original_word": "ಹೋಗುತ್ತಾನೆ",
+    "target_token_index": 2,
+    "error_type": "vowel_length_confusion",
+    "category": "non-word",
+    "description": "Short vowel 'ೊ' used instead of long vowel 'ೋ' in 'ಹೋಗುತ್ತಾನೆ' (IDEA.md example)"
+  },
+  {
+    "id": "real-12",
+    "corrupted_sentence": "ಸತ್ಯ ಮತ್ತು ಅಹಿಂಸೆ ನಮ್ಮ ಜಿವನದ ತತ್ವಗಳು.",
+    "original_sentence": "ಸತ್ಯ ಮತ್ತು ಅಹಿಂಸೆ ನಮ್ಮ ಜೀವನದ ತತ್ವಗಳು.",
+    "corrupted_word": "ಜಿವನದ",
+    "original_word": "ಜೀವನದ",
+    "target_token_index": 4,
+    "error_type": "vowel_length_confusion",
+    "category": "non-word",
+    "description": "Short 'ಿ' instead of long 'ೀ' in 'ಜೀವನದ'"
+  }
+]
